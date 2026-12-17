@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meruto Labs — Offline Security Tools, Unity 6 Editor Utilities &amp; Free Browser Calculators</title>
+  <meta name="description" content="Independent engineering studio building offline PCAP/PCAPNG ONNX anomaly detection tools, Unity 6 Editor optimization utilities, and free client-side developer web tools." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Meruto Labs — Engineering Tools &amp; Unity 6 Utilities" />
+  <meta property="og:description" content="Zero-bloat offline developer tools: PacketMind Pro (ONNX PCAP inspector), Unity 6 Complete 6-Tool Suite, HorrorKit CCTV, and 10 free in-browser tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://meruto-labs.github.io/" />
+  <link rel="canonical" href="https://meruto-labs.github.io/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-2: #efede6;
+      --ink: #141518;
+      --ink-2: #4e535c;
+      --ink-3: #7a808a;
+      --line: #dcd8ce;
+      --line-strong: #beb9ac;
+      --accent: #b83a24;
+      --accent-soft: rgba(184, 58, 36, 0.08);
+      --ok: #156d4f;
+      --ok-soft: rgba(21, 109, 79, 0.09);
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'IBM Plex Mono', Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--sans); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Announcement Strip */
+    .sale-strip {
+      background: var(--ink); color: #f7f6f2; font-family: var(--mono); font-size: 11.5px;
+      padding: 7px 20px; text-align: center; letter-spacing: 0.01em;
+    }
+    .sale-strip a { color: #ffffff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--line-strong); background: var(--surface);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .nav {
+      height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .mark {
+      width: 24px; height: 24px; border: 1.5px solid var(--ink); border-radius: 3px;
+      display: grid; place-items: center; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+    }
+    .brand-text { font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+    .brand-tag { font-family: var(--mono); font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; }
+    @media (max-width: 680px) { .brand-tag { display: none; } }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 12.5px; font-weight: 500; color: var(--ink-2); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding: 34px 0 26px; border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.75fr); gap: 28px; align-items: end;
+    }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 24px 0 20px; } }
+    .eyebrow {
+      font-family: var(--mono); font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--ink-3); margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 10px; font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 700;
+      max-width: 640px;
+    }
+    @media (max-width: 600px) { h1 { font-size: 24px; } }
+    .lead { margin: 0; font-size: 14.5px; color: var(--ink-2); max-width: 600px; }
+    .hero-meta {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
+      display: grid; grid-template-columns: repeat(3, 1fr); overflow: hidden;
+    }
+    .hm-cell { padding: 11px 12px; border-right: 1px solid var(--line); }
+    .hm-cell:last-child { border-right: 0; }
+    .hm-cell strong { display: block; font-family: var(--mono); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .hm-cell span { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); }
+
+    /* Filter Toolbar */
+    .toolbar {
+      padding: 16px 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+    .tab {
+      background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-strong);
+      border-radius: 4px; padding: 5px 11px; font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+      cursor: pointer; transition: all 0.12s;
+    }
+    .tab:hover { border-color: var(--ink); color: var(--ink); }
+    .tab.active { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .search {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+      border-radius: 4px; padding: 6px 11px; font-family: var(--mono); font-size: 12px; width: 250px; max-width: 100%;
+    }
+    .search:focus { outline: none; border-color: var(--ink); }
+
+    /* Section Headings */
+    .sec-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+      margin: 22px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line-strong);
+    }
+    .sec-head h2 { margin: 0; font-family: var(--mono); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-2); }
+    .sec-head span { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
+
+    /* Flagship Asymmetric Grid */
+    .flagships { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 880px) { .flagships { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 5px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.12s;
+    }
+    .card:hover { border-color: var(--ink); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cat { font-family: var(--mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); }
+    .price {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-paid { background: var(--surface-2); color: var(--ink); }
+    .price-sale { background: var(--accent-soft); color: var(--accent); }
+    .price-free { background: var(--ok-soft); color: var(--ok); }
+    .card h3 { margin: 0; font-size: 16px; line-height: 1.25; letter-spacing: -0.02em; }
+    .card p { margin: 0; font-size: 13px; color: var(--ink-2); flex: 1; }
+    .specs { font-family: var(--mono); font-size: 11px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 8px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 4px;
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--ink); }
+    .btn-primary { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .btn-primary:hover { background: #2b2e36; }
+
+    /* Compact Catalog Index Table */
+    .table-wrap {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 5px; overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th {
+      text-align: left; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3);
+      padding: 9px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #faf9f5; }
+    .t-name { font-weight: 600; color: var(--ink); }
+    .t-desc { font-size: 12px; color: var(--ink-2); }
+    .t-links { display: flex; gap: 10px; font-family: var(--mono); font-size: 11.5px; justify-content: flex-end; white-space: nowrap; }
+    .t-links a { text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+    .t-links a:hover { border-color: var(--ink); color: var(--ink); }
+
+    /* Open Source Row */
+    .oss-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 720px) { .oss-grid { grid-template-columns: 1fr; } }
+
+    /* Footer */
+    footer {
+      margin-top: 34px; border-top: 1px solid var(--line-strong); background: var(--surface);
+      padding: 18px 0; font-size: 12px; color: var(--ink-2);
+    }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .foot-links { display: flex; gap: 16px; font-family: var(--mono); font-size: 11.5px; flex-wrap: wrap; }
+    .foot-links a { text-decoration: none; color: var(--ink-2); }
+    .foot-links a:hover { color: var(--ink); }
+    .hidden { display: none !important; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Meruto Labs",
+    "url": "https://meruto-labs.github.io/",
+    "sameAs": [
+      "https://github.com/Meruto-Labs",
+      "https://merutolabs.itch.io/",
+      "https://dev.to/merutolabs"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="sale-strip">
+    itch.io Winter Sale 2026 (Dec 17 – Jan 5): Save 40% on Unity 6 tools or grab the <a href="https://itch.io/s/237606/unity-6-dev-horrorkit-winter-mega-bundle-all-8-packages" target="_blank" rel="noopener">All-8-Packages Mega Bundle for $29 (Save 74%)</a>.
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="https://meruto-labs.github.io/">
+        <span class="mark">ML</span>
+        <span class="brand-text">Meruto Labs</span>
+        <span class="brand-tag">Offline Tools &amp; Unity 6</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#flagships">Products</a>
+        <a href="#webtools">Free Web Tools</a>
+        <a href="#opensource">Open Source</a>
+        <a href="https://github.com/Meruto-Labs" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://dev.to/merutolabs" target="_blank" rel="noopener">Dev.to</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Independent Engineering Studio · Zero-Bloat Software</div>
+        <h1>Offline security tools, Unity 6 Editor utilities, and free browser calculators.</h1>
+        <p class="lead">Built for developers, indie studios, and security analysts who prefer fast, self-contained software with zero subscriptions, zero telemetry, and clean source code.</p>
+      </div>
+      <div class="hero-meta">
+        <div class="hm-cell"><strong>10</strong><span>Free Web Tools</span></div>
+        <div class="hm-cell"><strong>8</strong><span>Unity 6 Packages</span></div>
+        <div class="hm-cell"><strong>100%</strong><span>Offline Local</span></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="catTabs">
+        <button class="tab active" data-cat="all" onclick="setCat('all')">All</button>
+        <button class="tab" data-cat="security" onclick="setCat('security')">Security &amp; ML</button>
+        <button class="tab" data-cat="unity" onclick="setCat('unity')">Unity 6</button>
+        <button class="tab" data-cat="web" onclick="setCat('web')">Free Web Tools</button>
+        <button class="tab" data-cat="oss" onclick="setCat('oss')">Open Source</button>
+      </div>
+      <input id="q" class="search" type="text" placeholder="Filter tools, tags... (/)" oninput="applyFilter()" />
+    </div>
+
+    <div class="sec-head" id="flagships">
+      <h2>Flagship Releases</h2>
+      <span>One-time purchase · Full offline execution</span>
+    </div>
+    <section class="flagships" id="flagshipGrid">
+      <article class="card item" data-cat="security" data-tags="packetmind pcap pcapng onnx security ml anomaly network ipv6 wifi">
+        <div class="card-top">
+          <span class="cat">Security / ML · v1.1.1</span>
+          <span class="price price-paid">$39</span>
+        </div>
+        <h3>PacketMind Pro — Offline PCAP/PCAPNG Anomaly Inspector</h3>
+        <p>PyTorch Deep Autoencoder exported to ONNX (ROC-AUC 1.000) + pure-NumPy fallback. Parses Windows pktmon 802.11 Wi-Fi, IPv6/ICMPv6, Linux SLL2, macOS Loopback, and outputs interactive HTML forensic reports.</p>
+        <div class="specs">Python 3.9+ · ONNX / NumPy · 6 MITRE ATT&amp;CK families</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://mertskz.gumroad.com/l/uatnmc" target="_blank" rel="noopener">Get Pro ($39)</a>
+          <a class="btn" href="https://merutolabs.itch.io/packetmind-pro-offline-pcap-network-anomaly-inspector-onnx" target="_blank" rel="noopener">Try Free Lite Demo</a>
+        </div>
+      </article>
+
+      <article class="card item" data-cat="unity" data-tags="unity bundle suite tools build cleaner health auditor reference finder screenshot save">
+        <div class="card-top">
+          <span class="cat">Unity 6 Bundle · Save 74%</span>
+          <span class="price price-sale">$29 Winter Sale</span>
+        </div>
+        <h3>Unity 6 Dev &amp; HorrorKit Winter Mega Bundle (All 8 Packages)</h3>
+        <p>Build Size Cleaner, Project Health Auditor, Reference Finder, Store Screenshot Studio, Save Inspector, PlayMode Saver, Release Settings Audit, and HorrorKit CCTV v1.1 in one pack ($112.99 value).</p>
+        <div class="specs">Unity 6 &amp; 2022.3+ · Built-in / URP / HDRP · Zero deps</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://itch.io/s/237606/unity-6-dev-horrorkit-winter-mega-bundle-all-8-packages" target="_blank" rel="noopener">Winter Bundle ($29)</a>
+          <a class="btn" href="https://mertskz.gumroad.com/l/pixbm" target="_blank" rel="noopener">6-Tool Suite ($34)</a>
+        </div>
+      </article>
+
+      <article class="card item" data-cat="unity" data-tags="horrorkit cctv anomaly security monitor shader unity 6 horror nightwatch">
+        <div class="card-top">
+          <span class="cat">Unity 6 System · v1.1</span>
+          <span class="price price-paid">$19</span>
+        </div>
+        <h3>HorrorKit — CCTV Security Monitor &amp; Anomaly System</h3>
+        <p>Complete multi-camera surveillance controller, procedural CRT/scanline overlay shader, audio glitch synthesizer, and anomaly spawner with an articulated 3D guard-station demo scene.</p>
+        <div class="specs">Unity 6 &amp; 2022.3+ · Playable NightWatch demo included</div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://mertskz.gumroad.com/l/iqnqo" target="_blank" rel="noopener">Get HorrorKit ($19)</a>
+          <a class="btn" href="https://merutolabs.itch.io/nightwatch-shift-01-4-cam-cctv-anomaly-survival-free-demo" target="_blank" rel="noopener">Play Browser Demo</a>
+        </div>
+      </article>
+    </section>
+
+    <div class="sec-head" id="webtools">
+      <h2>Free In-Browser Tools &amp; Playable Demos</h2>
+      <span>10 tools · 100% client-side · No sign-up</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th style="text-align:right;">Launch</th>
+          </tr>
+        </thead>
+        <tbody id="webBody"></tbody>
+      </table>
+    </div>
+
+    <div class="sec-head" id="opensource">
+      <h2>Open Source Companion Repositories (MIT)</h2>
+      <span>github.com/Meruto-Labs</span>
+    </div>
+    <section class="oss-grid">
+      <article class="card item" data-cat="oss" data-tags="github mit python pcap pcapng parser pktmon wifi ipv6 sll2">
+        <div class="card-top">
+          <span class="cat">Python · MIT License</span>
+          <span class="price price-free">Open Source</span>
+        </div>
+        <h3>Meruto-Labs / packetmind-pcap-parser</h3>
+        <p>Zero-dependency pure-Python PCAP/PCAPNG parser and 18-feature flow extractor handling Windows pktmon Wi-Fi 802.11 + LLC/SNAP, IPv6 extension headers, Linux SLL2, macOS Loopback, and QinQ VLAN.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Meruto-Labs/packetmind-pcap-parser" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="card item" data-cat="oss" data-tags="github mit unity unity6 csharp validator build profile editor">
+        <div class="card-top">
+          <span class="cat">Unity C# · MIT License</span>
+          <span class="price price-free">Open Source</span>
+        </div>
+        <h3>Meruto-Labs / unity6-quick-validator</h3>
+        <p>Single-file Unity 6 &amp; 2022.3+ pre-build Editor window supporting Unity 6 Build Profiles, missing script scanning, duplicate/missing scene detection, and 1-click Markdown checklists.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Meruto-Labs/unity6-quick-validator" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-inner">
+      <span>© 2026 <strong>Meruto Labs</strong> · Built offline, shipped clean.</span>
+      <div class="foot-links">
+        <a href="https://merutolabs.itch.io/" target="_blank" rel="noopener">itch.io</a>
+        <a href="https://mertskz.gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <a href="https://github.com/Meruto-Labs" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://dev.to/merutolabs" target="_blank" rel="noopener">Dev.to</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WEB_TOOLS = [
+      { name: "PacketMind Lite", cat: "security web", label: "Security", desc: "Client-side .pcap/.pcapng inspector (IPv4/IPv6/Wi-Fi) with MITRE heuristics & CSV export.", url: "https://merutolabs.itch.io/packetmind-pro-offline-pcap-network-anomaly-inspector-onnx" },
+      { name: "NightWatch: Shift 01", cat: "unity web", label: "Playable Demo", desc: "4-camera CCTV anomaly survival mini-game built to showcase HorrorKit v1.1.", url: "https://merutolabs.itch.io/nightwatch-shift-01-4-cam-cctv-anomaly-survival-free-demo" },
+      { name: "VFXForge v2", cat: "unity web", label: "Unity VFX", desc: "Flipbook & luma-alpha sprite sheet atlas workbench with live frame preview.", url: "https://merutolabs.itch.io/vfxforge-unity-flipbook-luma-alpha-sprite-sheet-builder-free-web-tool" },
+      { name: "UI Contrast & Colorblind Simulator v2", cat: "unity web", label: "Accessibility", desc: "WCAG 2.1 + true Viénot (1999) linear-RGB CVD matrix, CIE76 ΔE & Unity C# snippet export.", url: "https://merutolabs.itch.io/game-ui-contrast-colorblind-accessibility-simulator-free-web-tool" },
+      { name: "Unity VRAM Budget Calculator v2", cat: "unity web", label: "Unity Perf", desc: "Texture & audio memory estimator with Read/Write Enabled impact and ASTC/BC7 sizing.", url: "https://merutolabs.itch.io/unity-texture-audio-vram-calculator-free-web-tool" },
+      { name: "Unity Draw Call & Batching Calculator v2", cat: "unity web", label: "Unity Perf", desc: "Mobile, VR, and desktop SetPass/draw-call budget planner with SRP Batcher breakdown.", url: "https://merutolabs.itch.io/unity-draw-call-batching-budget-calculator-free-web-tool" },
+      { name: "Store Screenshot Frame Maker v2", cat: "web", label: "Storefront", desc: "Export crisp 1280×720 / app-store framed screenshots and banners directly in-browser.", url: "https://merutolabs.itch.io/store-screenshot-frame-banner-maker-free-web-tool" },
+      { name: "Great-Circle & Mercator Explorer v2", cat: "web", label: "Cartography", desc: "Geodesic vs flat-map flight path chart, orthographic 3D globe & Mercator area comparator.", url: "https://merutolabs.itch.io/great-circle-mercator-distortion-explorer-free-web-tool" },
+      { name: "Indie Store Payout Calculator v2", cat: "web", label: "Indie Biz", desc: "Net revenue breakdown across Steam, Gumroad, itch.io, Google Play, and App Store fees.", url: "https://merutolabs.itch.io/indie-game-asset-store-net-payout-calculator-free-web-tool" },
+      { name: "Freelance Quote Calculator v2", cat: "web", label: "Indie Biz", desc: "Scope, revision buffer, and margin calculator with copyable client breakdown.", url: "https://merutolabs.itch.io/freelance-fixed-price-quote-margin-calculator-free-web-tool" }
+    ];
+
+    const tbody = document.getElementById("webBody");
+    tbody.innerHTML = WEB_TOOLS.map(t => `
+      <tr class="item" data-cat="${t.cat}" data-tags="${(t.name + ' ' + t.label + ' ' + t.desc).toLowerCase()}">
+        <td class="t-name">${t.name}</td>
+        <td><span class="price price-free">${t.label}</span></td>
+        <td class="t-desc">${t.desc}</td>
+        <td><div class="t-links"><a href="${t.url}" target="_blank" rel="noopener">Open Tool →</a></div></td>
+      </tr>
+    `).join("");
+
+    let activeCat = "all";
+    function setCat(c) {
+      activeCat = c;
+      document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.cat === c));
+      applyFilter();
+    }
+    function applyFilter() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      document.querySelectorAll(".item").forEach(el => {
+        const cats = (el.dataset.cat || "").split(" ");
+        const tags = (el.dataset.tags || "");
+        const okCat = activeCat === "all" || cats.includes(activeCat);
+        const okQ = !q || tags.includes(q);
+        el.classList.toggle("hidden", !(okCat && okQ));
+      });
+    }
+    window.addEventListener("keydown", e => {
+      const box = document.getElementById("q");
+      if (e.key === "/" && document.activeElement !== box) { e.preventDefault(); box.focus(); }
+      if (e.key === "Escape" && document.activeElement === box) { box.value = ""; box.blur(); applyFilter(); }
+    });
+  </script>
+</body>
+</html>
