@@ -169,8 +169,8 @@
     .t-links a:hover { border-color: var(--ink); color: var(--ink); }
 
     /* Open Source Row */
-    .oss-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    @media (max-width: 720px) { .oss-grid { grid-template-columns: 1fr; } }
+    .oss-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 880px) { .oss-grid { grid-template-columns: 1fr; } }
 
     /* Footer */
     footer {
@@ -199,7 +199,7 @@
 </head>
 <body>
   <div class="sale-strip">
-    itch.io Winter Sale 2026 (Dec 17 – Jan 5): Save 40% on Unity 6 tools or grab the <a href="https://itch.io/s/237606/unity-6-dev-horrorkit-winter-mega-bundle-all-8-packages" target="_blank" rel="noopener">All-8-Packages Mega Bundle for $29 (Save 74%)</a>.
+    Winter Sale 2026 (Dec 17 – Jan 5): Grab the <a href="https://itch.io/s/237606/unity-6-dev-horrorkit-winter-mega-bundle-all-8-packages" target="_blank" rel="noopener">All-8-Packages Mega Bundle for $29 (Save 74%)</a> on itch.io · or use code <strong>WINTER40</strong> for 40% OFF all Gumroad tools.
   </div>
 
   <header>
@@ -327,15 +327,27 @@
         </div>
       </article>
 
-      <article class="card item" data-cat="oss" data-tags="github mit unity unity6 csharp validator build profile editor">
+      <article class="card item" data-cat="oss unity" data-tags="github mit unity unity6 csharp validator build profile editor">
         <div class="card-top">
-          <span class="cat">Unity C# · MIT License</span>
+          <span class="cat">Unity C# · MIT · v1.1</span>
           <span class="price price-free">Open Source</span>
         </div>
         <h3>Meruto-Labs / unity6-quick-validator</h3>
-        <p>Single-file Unity 6 &amp; 2022.3+ pre-build Editor window supporting Unity 6 Build Profiles, missing script scanning, duplicate/missing scene detection, and 1-click Markdown checklists.</p>
+        <p>Single-file Unity 6 &amp; 2022.3+ pre-build Editor window supporting Build Profiles, missing script Select/Ping, Read/Write texture checks, and 1-click Markdown checklists.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/Meruto-Labs/unity6-quick-validator" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="card item" data-cat="oss unity" data-tags="github mit unity unity6 csharp vram texture audio ram profiler memory">
+        <div class="card-top">
+          <span class="cat">Unity C# · MIT · v1.0</span>
+          <span class="price price-free">Open Source</span>
+        </div>
+        <h3>Meruto-Labs / unity6-vram-quick-checker</h3>
+        <p>Zero-dependency Unity 6 Editor window scanning Assets/ for the Top 25 Texture &amp; Audio RAM consumers, flagging Read/Write 2x RAM &amp; DecompressOnLoad clips with 1-click Select.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Meruto-Labs/unity6-vram-quick-checker" target="_blank" rel="noopener">View on GitHub →</a>
         </div>
       </article>
     </section>
